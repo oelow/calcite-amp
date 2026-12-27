@@ -265,33 +265,6 @@ online generators is rejected). To propose this one: fork
 required), **exclude or revert `manifest.json`** (its id/origin/url/prefix
 must stay unique to your setup), and open a pull request.
 
-## What was verified (smoke tests, Calcite v1.0.0 / MC 26.4.1)
-
-Run against the real v1.0.0 Windows archive on 2026-12-26:
-
-- The archive unpacks to a `calcite/` folder (`calcite.exe`, `wasmtime.dll`,
-  `start.cmd`, ...) - matches the template's `RootDir`/`BaseDirectory`/
-  executable paths.
-- First run without EULA: writes `server.properties` + `eula.txt`
-  (`eula=false`) and stops, vanilla-style; with `eula=true` it boots,
-  downloads the 5.7 MB vanilla data pack and generates the world.
-- All 14 mapped `server.properties` keys are present in the generated file;
-  all 4 mapped `calcite.properties` keys are the real key names.
-- Seeded `console-style=vanilla` gives clean stdout; `auto` floods it
-  (~1,000 lines/s) - hence the seed stage. The server never rewrites an
-  existing `calcite.properties`.
-- `AppReadyRegex` matches the live `Done (0.002s)! For help, type "help"`
-  line; `stop` on stdin (as a later write) shuts the server down gracefully,
-  exit code 0; holder + child both exit; hard kills are recovered by the
-  rescue journal.
-- Nightly archive URLs return HTTP 200 / `application/gzip`; GitHub's latest
-  release is v1.0.0 (nightlies are pre-releases).
-
-The Linux `tar.gz` layout (assumed to unpack to the same `calcite/` folder,
-per Calcite's docs) and Linux holder/stdin behaviour were not tested here.
-If your Linux instance misbehaves, compare its AMP console with
-`Calcite/calcite/logs/latest.log` (always vanilla-style).
-
 ## Sources
 
 - Calcite docs: https://calcitemc.com/docs (getting started, configuration,
