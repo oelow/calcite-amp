@@ -157,12 +157,12 @@
         "FieldName": "level-type",
         "InputType": "enum",
         "ParamFieldName": "level-type",
-        "DefaultValue": "default",
+        "DefaultValue": "minecraft:normal",
         "EnumValues": {
-            "default": "Default",
+            "minecraft:normal": "Normal",
             "minecraft:flat": "Flat",
-            "largeBiomes": "Large Biomes",
-            "amplified": "Amplified"
+            "minecraft:large_biomes": "Large Biomes",
+            "minecraft:amplified": "Amplified"
         }
     },
     {
