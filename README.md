@@ -24,7 +24,7 @@ official Bedrock template, the earliest one confirmed to use the
 | `calciteports.json` | One TCP port, default 25565, ref `ApplicationPort1`. |
 | `calciteupdates.json` | Update stages: per-platform, per-channel download of the Calcite archive (GitHub Releases for stable, calcitemc.com archive URLs for nightlies), unzip, and `chmod +x` on Linux. |
 | `calcitestart.json` | Pre-start stages: writes `eula.txt` (`eula=true`) before each start when the "Accept EULA" setting is checked, and seeds `calcite.properties` with `console-style=vanilla` (only when that file does not exist yet - see "Console" below). |
-| `manifest.json` | Repository manifest (id/origin/url/prefix) - edit the placeholders before uploading. |
+| `manifest.json` | Repository manifest (id/origin/url/prefix). If you fork or re-host this template, update `origin`/`url`/`authors` to match your repository; keep the random GUID `id` unique per repository. |
 | `README.md` | This file. |
 
 AMP links the JSON files to the template by name (`Meta.ConfigManifest`,
@@ -76,7 +76,8 @@ exactly as they are.
 
 ## Ubuntu host prerequisites
 
-Your AMP server runs Ubuntu - check these once (all read-only checks):
+If your AMP runs on Ubuntu (or Debian), check these once on the host (all
+read-only checks):
 
 - **Ubuntu version / glibc**: Calcite needs glibc 2.34 or newer. Ubuntu
   22.04 (glibc 2.35) and 24.04/26.04 (2.39+) are fine; 20.04 (2.31) is not
@@ -95,15 +96,15 @@ Your AMP server runs Ubuntu - check these once (all read-only checks):
 
 ### Method A - GitHub repository (recommended)
 
-1. Create a public GitHub repository (e.g. `calcite-amp`) and upload **all 8
-   files** from this folder to its root (default branch `main`).
-2. Edit `manifest.json`: set `origin`/`url` to your repository and `authors`
-   to your name (the `id` is already a random GUID). Leave `prefix` as `""` to
+1. In AMP: **Configuration -> Instance Deployment -> Add -> Configuration
+   Repository**, paste `oelow/calcite-amp:main`, click **Fetch**, then refresh
+   the browser.
+2. To host your own copy (fork): create a public repository, upload **all 8
+   files** from this folder to its root (default branch `main`), and edit
+   `manifest.json` - set `origin`/`url` to your repository and `authors` to
+   your name (the `id` is already a random GUID). Leave `prefix` as `""` to
    show the template as plain "Calcite", or set e.g. `"calcite"` to group it
-   under a namespace.
-3. In AMP: **Configuration -> Instance Deployment -> Add -> Configuration
-   Repository**, paste `youruser/calcite-amp:main`, click **Fetch**, then
-   refresh the browser.
+   under a namespace. Paste `youruser/repo:main` in AMP instead.
 
 ### Method B - LOCAL folder (no GitHub needed)
 
@@ -286,9 +287,9 @@ Run against the real v1.0.0 Windows archive on 2026-12-26:
 - Nightly archive URLs return HTTP 200 / `application/gzip`; GitHub's latest
   release is v1.0.0 (nightlies are pre-releases).
 
-Not verifiable from Windows: the Linux `tar.gz` layout (assumed to unpack to
-the same `calcite/` folder, per Calcite's docs) and Linux holder/stdin
-behaviour. If your Ubuntu instance misbehaves, compare its console with
+The Linux `tar.gz` layout (assumed to unpack to the same `calcite/` folder,
+per Calcite's docs) and Linux holder/stdin behaviour were not tested here.
+If your Linux instance misbehaves, compare its AMP console with
 `Calcite/calcite/logs/latest.log` (always vanilla-style).
 
 ## Sources
@@ -299,4 +300,3 @@ behaviour. If your Ubuntu instance misbehaves, compare its console with
   v1.0.0, "Calcite 1.0.0 for Minecraft 26.4.1")
 - AMP Generic Module wiki and template patterns:
   https://github.com/CubeCoders/AMPTemplates
-- Research material used to write this template: `..\reference\`
