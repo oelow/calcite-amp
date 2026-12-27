@@ -21,8 +21,8 @@ Meta.Prerequisites=[]
 Meta.ExtraContainerPackages=[]
 Meta.ConfigReleaseState=NotSpecified
 Meta.NoCommercialUsage=False
-Meta.ConfigVersion=1
-Meta.ReleaseNotes=Initial release: stable/nightly/Legacy-CPU download channels, EULA gate, console-style=vanilla seeding (Calcite 1.0.0 floods redirected stdout in auto mode), server.properties and calcite.properties settings. Verified against Calcite v1.0.0 (Minecraft 26.4.1).
+Meta.ConfigVersion=2
+Meta.ReleaseNotes=Fix: download stages now set UpdateSourceTarget to RootDir, so AMP extracts the archive's top-level calcite/ folder into Calcite/calcite/ (BaseDirectory) as the template expects. Previously AMP extracted straight into BaseDirectory, placing the binary one level deeper (Calcite/calcite/calcite/) and causing an endless 'specified executable does not exist' update loop. No settings changed.
 Meta.BreakingReleaseNotes=
 Meta.AppConfigId=5e95bbc6-76a3-4686-999b-95d465b27130
 Meta.ImportableExtensions=[]
