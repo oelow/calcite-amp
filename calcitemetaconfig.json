@@ -39,7 +39,8 @@
                     "login-throttle": "login-throttle",
                     "pending-connections-per-address": "pending-connections-per-address",
                     "compile-source-plugins": "compile-source-plugins",
-                    "trusted-source-plugins": "trusted-source-plugins"
+                    "trusted-source-plugins": "trusted-source-plugins",
+                    "trusted-plugins": "trusted-plugins"
                 }
             }
         ]

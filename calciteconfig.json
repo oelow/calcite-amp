@@ -308,5 +308,17 @@
             "nightly": "Nightly build (newest features)",
             "nightly-legacy": "Nightly build - Legacy CPU (no AVX2)"
         }
+    },
+    {
+        "DisplayName": "Trusted Plugins",
+        "Category": "Calcite:stadia_controller",
+        "Subcategory": "Miscellaneous:tune:3",
+        "Description": "Comma-separated plugin IDs allowed to run the native libraries inside their bundles (trusted-plugins in calcite.properties). A bundle that also holds plugin.wasm runs the WASM build unless its ID is listed here; a bundle with only native libraries runs native regardless. Empty means bundles with plugin.wasm run WASM.",
+        "Keywords": "trusted,plugins,native,bundle,wasm",
+        "FieldName": "trusted-plugins",
+        "InputType": "text",
+        "ParamFieldName": "trusted-plugins",
+        "DefaultValue": "",
+        "EnumValues": {}
     }
 ]
