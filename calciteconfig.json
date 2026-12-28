@@ -266,6 +266,33 @@
         "EnumValues": {}
     },
     {
+        "DisplayName": "Compile Source Plugins",
+        "Category": "Calcite:stadia_controller",
+        "Subcategory": "Miscellaneous:tune:3",
+        "Description": "Let Calcite build plugins from their .calx source at startup (compile-source-plugins in calcite.properties). Needed for plugins that ship as source instead of a prebuilt binary. The plugin must also be listed under Trusted Source Plugins.",
+        "Keywords": "compile,source,plugins,calx,build",
+        "FieldName": "compile-source-plugins",
+        "InputType": "checkbox",
+        "ParamFieldName": "compile-source-plugins",
+        "DefaultValue": "false",
+        "EnumValues": {
+            "False": "false",
+            "True": "true"
+        }
+    },
+    {
+        "DisplayName": "Trusted Source Plugins",
+        "Category": "Calcite:stadia_controller",
+        "Subcategory": "Miscellaneous:tune:3",
+        "Description": "Comma-separated plugin IDs whose source Calcite may compile and run (trusted-source-plugins in calcite.properties). Only needed with Compile Source Plugins on, for source-shipped plugins. Empty means no plugin source is trusted.",
+        "Keywords": "trusted,source,plugins,calx,whitelist",
+        "FieldName": "trusted-source-plugins",
+        "InputType": "text",
+        "ParamFieldName": "trusted-source-plugins",
+        "DefaultValue": "",
+        "EnumValues": {}
+    },
+    {
         "DisplayName": "Update Channel",
         "Category": "Updates",
         "Subcategory": "Server Updates:build:-1",
